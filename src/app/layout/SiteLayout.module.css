@@ -1,0 +1,122 @@
+.header {
+  padding: 0 var(--space-5);
+  background-color: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+}
+
+/* Móvil: logo e idioma arriba, anclas debajo. Escritorio: todo en una fila (prototipo). */
+.inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    'brand language'
+    'nav nav';
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  max-width: var(--content-max-width);
+  margin-inline: auto;
+  padding: var(--space-2) 0;
+  border-bottom: var(--border-width) solid var(--color-border-inverse);
+}
+
+@media (min-width: 52rem) {
+  .inner {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: 'brand nav language';
+  }
+}
+
+.brand {
+  grid-area: brand;
+  justify-self: start;
+  display: inline-flex;
+  border-radius: var(--radius-sm);
+}
+
+.nav {
+  grid-area: nav;
+  justify-self: stretch;
+  /* Si no caben en pantallas muy angostas, se desplazan en horizontal en vez de romper la fila. */
+  overflow-x: auto;
+}
+
+@media (min-width: 52rem) {
+  .nav {
+    justify-self: end;
+  }
+}
+
+.navList {
+  display: flex;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem; /* 44 px: objetivo táctil */
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  color: var(--color-text-inverse-muted); /* niebla sobre marino: 8.03 */
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.navLink:hover {
+  color: var(--color-text-inverse);
+}
+
+.language {
+  grid-area: language;
+}
+
+.main {
+  background: var(--color-bg-inverse);
+}
+
+.main:focus {
+  outline: none;
+}
+
+.footer {
+  padding: var(--space-6) var(--space-5);
+  background: var(--color-bg-inverse);
+  color: var(--color-text-inverse-muted);
+  font-size: var(--text-xs);
+}
+
+.footerInner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  max-width: var(--content-max-width);
+  margin-inline: auto;
+}
+
+/* "SETUN NEXUS" con el espaciado amplio de los pies del kit */
+.wordmark {
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-text-inverse);
+}
+
+.skipLink {
+  position: absolute;
+  left: var(--space-4);
+  top: -100px;
+  z-index: 10;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-weight: var(--weight-medium);
+  border-radius: var(--radius-sm);
+}
+
+.skipLink:focus {
+  top: var(--space-4);
+}

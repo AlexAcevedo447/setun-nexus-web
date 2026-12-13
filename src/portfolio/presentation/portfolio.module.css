@@ -1,0 +1,176 @@
+/* Secciones de servicios y proyectos: fondo marino, tarjetas marino elevado (prototipo). */
+
+.section {
+  padding: var(--space-8) var(--space-5);
+  background: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+}
+
+.inner {
+  display: grid;
+  gap: var(--space-6);
+  max-width: var(--content-max-width);
+  margin-inline: auto;
+}
+
+.serviceGrid,
+.projectGrid {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48rem) {
+  .serviceGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .projectGrid {
+    grid-template-columns: 3fr 2fr;
+  }
+}
+
+.card {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  height: 100%;
+  padding: var(--space-5);
+  background: var(--color-bg-inverse-raised);
+  border: var(--border-width) solid var(--color-border-inverse);
+  border-radius: var(--radius-md);
+}
+
+/* Servicio paraguas: ocupa toda la fila; las especialidades van debajo en tres columnas. */
+@media (min-width: 48rem) {
+  .primaryCard {
+    grid-column: 1 / -1;
+    grid-template-columns: auto 1fr;
+    column-gap: var(--space-5);
+    align-items: center;
+    padding: var(--space-6);
+  }
+
+  .primaryCard .icon {
+    grid-row: span 2;
+    margin-bottom: 0;
+  }
+
+  .primaryCard .cardText {
+    max-width: var(--measure);
+  }
+}
+
+.primaryCard .cardTitle {
+  font-size: var(--text-2xl);
+}
+
+.icon {
+  display: inline-flex;
+  color: var(--color-text-inverse);
+  margin-bottom: var(--space-1);
+}
+
+.cardTitle {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+}
+
+.cardText {
+  color: var(--color-text-inverse-muted); /* niebla sobre marino elevado: 7.1 */
+  font-size: var(--text-base);
+}
+
+.notice {
+  color: var(--color-text-inverse-muted);
+}
+
+/* ── Proyecto ─────────────────────────────────────────────── */
+.projectCard {
+  gap: var(--space-4);
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.statusBadge,
+.tagBadge {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+}
+
+/* Escarlata con texto blanco: 5.16. Es el único acento de la tarjeta. */
+.statusBadge {
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.tagBadge {
+  background: var(--color-bg-inverse);
+  color: var(--color-text-inverse-muted);
+  font-weight: var(--weight-medium);
+}
+
+.projectTitle {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-semibold);
+}
+
+.caseStudy {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.caseStudy dt,
+.caseStudy dd {
+  display: inline;
+  margin: 0;
+}
+
+.caseStudy dt {
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-inverse);
+}
+
+.caseStudy dd {
+  color: var(--color-text-inverse-muted);
+}
+
+.caseStudy dd.pending {
+  font-style: italic;
+}
+
+/* ── Próximo proyecto: borde punteado, sin relleno ─────────────── */
+.nextCard {
+  display: grid;
+  align-content: center;
+  gap: var(--space-3);
+  min-height: 14rem;
+  padding: var(--space-6);
+  border: var(--border-width) dashed var(--color-text-inverse-muted);
+  border-radius: var(--radius-md);
+}
+
+.nextEyebrow {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-inverse-muted);
+}
+
+.nextTitle {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+}

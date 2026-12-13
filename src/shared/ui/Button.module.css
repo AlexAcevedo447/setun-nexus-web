@@ -1,0 +1,64 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 2.75rem; /* 44 px: objetivo táctil */
+  padding: var(--space-3) var(--space-6);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-base);
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.button[aria-busy='true'] {
+  cursor: progress;
+}
+
+/* Escarlata con texto blanco: 5.16:1 */
+.primary {
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--color-accent-hover);
+}
+
+.secondary {
+  background: transparent;
+  color: var(--color-text);
+  border-color: var(--color-border-strong);
+}
+
+.secondary:hover:not(:disabled) {
+  background: var(--color-surface);
+}
+
+/* Contorno blanco sobre marino: 16.52 (texto) y borde >= 3:1 */
+.secondaryInverse {
+  background: transparent;
+  color: var(--color-text-inverse);
+  border-color: var(--color-text-inverse-muted);
+}
+
+.secondaryInverse:hover {
+  border-color: var(--color-text-inverse);
+  background: var(--color-bg-inverse-raised);
+}
+
+a.button {
+  text-decoration: none;
+}
