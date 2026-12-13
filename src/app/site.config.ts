@@ -27,3 +27,15 @@ export const SOCIAL_LINKS: { readonly github: string | null; readonly linkedin: 
   github: 'https://github.com/AlexAcevedo447',
   linkedin: 'https://www.linkedin.com/in/jhonalexispaniaguaacevedo/',
 }
+
+/*
+ * Observabilidad. Ambos valores son públicos por diseño (terminan en el JavaScript del sitio).
+ * null = desactivado. Solo se activan cuando el sitio se sirve desde SITE_ORIGIN: ni el CI, ni
+ * Lighthouse, ni el desarrollo local envían datos. Qué recoge cada uno: docs/datos-recogidos.md.
+ */
+
+/** Cloudflare Web Analytics: token del sitio (Analytics & Logs → Web Analytics → Add a site). */
+export const WEB_ANALYTICS_TOKEN: string | null = null
+
+/** Sentry: DSN del proyecto (Settings → Projects → Client Keys). */
+export const SENTRY_DSN: string | null = null

@@ -20,8 +20,9 @@ export function LanguageSwitch() {
       hrefLang={target}
       className={styles.link}
     >
-      <span aria-hidden="true">{SHORT[target]}</span>
-      <span className="visually-hidden">{NATIVE_NAME[target]}</span>
+      {/* Nombre accesible "EN · English": incluye el texto visible (WCAG 2.5.3, control por voz). */}
+      {SHORT[target]}
+      <span className="visually-hidden"> · {NATIVE_NAME[target]}</span>
     </Link>
   )
 }

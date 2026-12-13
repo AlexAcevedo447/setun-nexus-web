@@ -1,7 +1,11 @@
 # CI y despliegue a Cloudflare Pages.
 #
-#   push a main      → verificar → desplegar a producción (solo si verificar pasó)
-#   pull request     → verificar (nunca despliega)
+#   push a main      → verificar → lighthouse (móvil y escritorio) → desplegar a producción
+#   pull request     → verificar → lighthouse (nunca despliega)
+#
+# Desplegar exige que "Verificar" y los dos "Lighthouse" pasen. Lighthouse mide el mismo dist/
+# servido por el emulador de Cloudflare Pages y exige >= 90 en rendimiento, accesibilidad,
+# buenas prácticas y SEO (mediana de 3 ejecuciones por URL; umbrales en lighthouserc.json).
 #
 # El proyecto de Pages debe ser de tipo "Direct Upload" (sin integración Git de Cloudflare):
 # así el ÚNICO camino a producción es este workflow, y un CI en rojo bloquea el despliegue.
@@ -68,9 +72,57 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+  lighthouse:
+    name: Lighthouse (${{ matrix.label }})
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: móvil
+            script: lighthouse:mobile
+            reports: mobile
+          - label: escritorio
+            script: lighthouse:desktop
+            reports: desktop
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+      WRANGLER_HIDE_BANNER: 'true'
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Descargar build verificado
+        uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist
+
+      - name: Lighthouse CI
+        run: npm run ${{ matrix.script }}
+
+      # Informes HTML y JSON de cada ejecución, también cuando falla el umbral.
+      - name: Guardar informes
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse-${{ matrix.reports }}
+          path: .lighthouseci/reports/${{ matrix.reports }}
+          if-no-files-found: warn
+          retention-days: 14
+
   deploy:
     name: Desplegar a Cloudflare Pages
-    needs: verify
+    needs: [verify, lighthouse]
     if: >-
       github.event_name != 'pull_request' &&
       github.ref == 'refs/heads/main' &&
