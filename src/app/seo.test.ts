@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { absoluteUrl, PAGE_META, renderHeadTags, renderRobots, renderSitemap } from '@/app/seo'
-import { SITE_ORIGIN } from '@/app/site.config'
+import { PROFESSIONAL_NAME, SITE_ORIGIN } from '@/app/site.config'
 import { LOCALES } from '@/shared/domain/locale'
 
 describe('SITE_ORIGIN', () => {
@@ -44,6 +44,11 @@ describe('renderHeadTags', () => {
     expect(head).toContain(`property="og:image" content="${SITE_ORIGIN}${PAGE_META[locale].ogImage}"`)
     expect(head).toContain(`property="og:url" content="${absoluteUrl(PAGE_META[locale].path)}"`)
     expect(head).toContain('name="twitter:card" content="summary_large_image"')
+  })
+
+  it.each(LOCALES)('en "%s" declara como autor el nombre profesional', (locale) => {
+    expect(PROFESSIONAL_NAME).toBe('Alex Acevedo')
+    expect(renderHeadTags(locale)).toContain('<meta name="author" content="Alex Acevedo" />')
   })
 
   it('escapa el texto de los atributos', () => {

@@ -22,6 +22,13 @@ export const SITE_ORIGIN = 'https://setun-nexus.pages.dev'
  */
 export const CONTACT_EMAIL: string | null = null
 
+/**
+ * Nombre profesional: el único que aparece en el sitio (Sobre mí, pie y metadatos).
+ * El nombre legal se usa solo en la política de privacidad, donde la ley exige identificar
+ * al responsable del tratamiento; no lo escribas en ninguna otra parte del sitio.
+ */
+export const PROFESSIONAL_NAME = 'Alex Acevedo'
+
 /** null = el enlace no se muestra (todavía no hay URL). */
 export const SOCIAL_LINKS: { readonly github: string | null; readonly linkedin: string | null } = {
   github: 'https://github.com/AlexAcevedo447',
