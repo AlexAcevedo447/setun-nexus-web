@@ -35,7 +35,8 @@ export const SOCIAL_LINKS: { readonly github: string | null; readonly linkedin: 
  */
 
 /** Cloudflare Web Analytics: token del sitio (Analytics & Logs → Web Analytics → Add a site). */
-export const WEB_ANALYTICS_TOKEN: string | null = null
+export const WEB_ANALYTICS_TOKEN: string | null = '3f47a4448857451abc8405c431782cb2'
 
-/** Sentry: DSN del proyecto (Settings → Projects → Client Keys). */
-export const SENTRY_DSN: string | null = null
+/** Sentry: DSN del proyecto (Settings → Projects → Client Keys). Región UE (ingest.de). */
+export const SENTRY_DSN: string | null =
+  'https://48b96f54980e338aa056bd45c76db52c@o4512592361816064.ingest.de.sentry.io/4512592404873296'

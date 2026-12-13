@@ -1,12 +1,14 @@
 import * as Sentry from '@sentry/browser'
+import type { CapturedError } from '@/app/observability'
 import { scrubBreadcrumb, scrubEvent } from '@/app/observability/scrub'
 
 /**
  * Sentry solo para errores: sin trazas de rendimiento, sin Session Replay, sin sesiones y sin
  * datos personales (sendDefaultPii: false + limpieza en beforeSend / beforeBreadcrumb).
- * Este archivo se importa de forma diferida (ver index.ts) para no pesar en la carga inicial.
+ * Sin logs (enableLogs no se activa). Se importa en diferido (ver index.ts) para no pesar en
+ * la carga inicial.
  */
-export function startErrorMonitoring(dsn: string, pending: readonly unknown[]): void {
+export function startErrorMonitoring(dsn: string): (captured: CapturedError) => void {
   Sentry.init({
     dsn,
     release: __APP_RELEASE__,
@@ -26,5 +28,15 @@ export function startErrorMonitoring(dsn: string, pending: readonly unknown[]): 
     beforeBreadcrumb: (breadcrumb) => scrubBreadcrumb(breadcrumb),
   })
 
-  for (const error of pending) Sentry.captureException(error)
+  return ({ error, componentStack, handled, source }) => {
+    Sentry.withScope((scope) => {
+      if (componentStack) scope.setContext('react', { componentStack })
+      Sentry.captureException(error, {
+        mechanism: {
+          type: source === 'react' ? 'auto.function.react.error_handler' : 'auto.browser.global_handlers',
+          handled,
+        },
+      })
+    })
+  }
 }
