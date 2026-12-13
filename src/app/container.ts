@@ -8,6 +8,7 @@ import { GetProjects } from '@/portfolio/application/getProjects'
 import { GetServices } from '@/portfolio/application/getServices'
 import { StaticPortfolioRepository } from '@/portfolio/infrastructure/staticPortfolioRepository'
 import type { PortfolioDependencies } from '@/portfolio/presentation/portfolioDependencies'
+import type { Locale } from '@/shared/domain/locale'
 import { SystemClock } from '@/shared/infrastructure/systemClock'
 import { WatchColdRoom } from '@/telemetry/application/watchColdRoom'
 import { SimulatedTelemetrySource } from '@/telemetry/infrastructure/simulatedTelemetrySource'
@@ -67,4 +68,25 @@ function selectContactSender(config: AppConfig): ContactMessageSender {
   }
   // Sin endpoint: en desarrollo se simula; en producción se falla de forma explícita.
   return config.isDev ? new InMemoryContactMessageSender() : new UnconfiguredContactMessageSender()
+}
+
+/**
+ * Consulta el contenido del portafolio de un idioma antes del primer render y devuelve un
+ * contenedor que lo entrega ya resuelto. Lo usan el prerender y la hidratación del cliente,
+ * para que ambos rendericen el mismo HTML. Si la consulta falla, la sección carga como siempre.
+ */
+export async function withPreloadedContent(container: AppContainer, locale: Locale): Promise<AppContainer> {
+  const { getServices, getProjects } = container.portfolio
+  const [services, projects] = await Promise.all([
+    getServices.execute({ locale }),
+    getProjects.execute({ locale }),
+  ])
+  if (!services.ok || !projects.ok) return container
+  return {
+    ...container,
+    portfolio: {
+      ...container.portfolio,
+      preloaded: { locale, services: services.value, projects: projects.value },
+    },
+  }
 }

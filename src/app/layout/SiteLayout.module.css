@@ -120,3 +120,26 @@
 .skipLink:focus {
   top: var(--space-4);
 }
+
+/* Enlaces del pie: niebla sobre marino (8.03), subrayados para distinguirlos del texto. */
+.footerLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footerLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem; /* 44 px: objetivo táctil */
+  color: var(--color-text-inverse-muted);
+  text-underline-offset: 0.2em;
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.footerLink:hover {
+  color: var(--color-text-inverse);
+}
