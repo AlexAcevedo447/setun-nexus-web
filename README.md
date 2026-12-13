@@ -20,9 +20,34 @@ npm run ci         # lo mismo que verifica GitHub Actions: typecheck, lint, test
 | `npm run test:unit` | tests de dominio, casos de uso e infraestructura (`src/`) |
 | `npm run test:arch` | test de arquitectura: regla de dependencias entre capas y módulos |
 | `npm test` | todos los tests |
-| `npm run build` | build de producción en `dist/` |
+| `npm run build` | build de producción en `dist/`, prerenderizado (ver abajo) |
+
+Los scripts `test*` lanzan vitest a través de `scripts/vitest.ts`. En Windows, ese lanzador corrige la letra de unidad
+en minúscula (`c:\…`), que hace fallar a vitest con *Cannot read properties of undefined (reading 'config')*.
 
 Variables de entorno: copia `.env.example` como `.env.local`.
+
+## Build, prerender y SEO
+
+`npm run build` compila la SPA y luego la **prerenderiza** (`scripts/prerender.ts`, a partir de `src/entry-server.tsx`):
+
+| Archivo | Ruta | Contenido |
+|---|---|---|
+| `dist/index.html` | `/` | español: `<html lang="es">`, metadatos y HTML de la app ya renderizado |
+| `dist/en.html` | `/en` | inglés |
+| `dist/sitemap.xml`, `dist/robots.txt` | | generados con el origen del sitio |
+| `dist/404.html` | cualquier ruta inexistente | página estática con `noindex`, servida con estado 404 |
+
+El cliente **hidrata** ese HTML. Buscadores y vistas previas al compartir, que no ejecutan JavaScript,
+ven el contenido y los metadatos de cada idioma. El build falla si falta el `<h1>`, el título, el hreflang o la 404.
+
+- **Metadatos** (título, descripción, canonical, hreflang y Open Graph): `src/app/seo.ts`.
+- **Origen del sitio, correo y redes**: `src/app/site.config.ts`. Al conectar el dominio `setunnexus.com`,
+  cambia solo `SITE_ORIGIN`; canonical, hreflang, Open Graph, sitemap y robots se actualizan en el siguiente build.
+  El correo del pie está oculto (`CONTACT_EMAIL = null`) hasta que el dominio tenga buzón.
+- **Imágenes Open Graph** (`public/og/`): se generan con `node scripts/og-images.ts`, que usa Chrome sin interfaz.
+  Hay que volver a ejecutarlo si cambian los textos.
+- **Cabeceras de Cloudflare Pages**: `public/_headers` (caché de un año para `/assets/*`).
 
 ## Arquitectura
 

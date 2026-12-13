@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Página no encontrada · Page not found · SETUN Nexus</title>
+    <meta name="theme-color" content="#0B1F3A" />
+    <link rel="icon" href="/brand/icons/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/brand/icons/icono-app.svg" />
+    <!--
+      Página estática: Cloudflare Pages la sirve con estado 404 para cualquier ruta que no exista.
+      Sin JavaScript ni hojas externas; colores del kit (contrastes: blanco 16.5:1, niebla 8.0:1).
+    -->
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body { margin: 0; min-height: 100%; }
+      body {
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        padding: 2rem 1.5rem;
+        background: #0b1f3a;
+        color: #ffffff;
+        font-family: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        line-height: 1.6;
+      }
+      main { width: 100%; max-width: 40rem; }
+      .logo { display: block; width: 200px; height: auto; margin-bottom: 2.5rem; }
+      .code {
+        margin: 0 0 0.5rem;
+        color: #a9b6c8;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+      }
+      .bar { width: 4rem; height: 4px; margin: 0 0 1.5rem; background: #d7192f; border: 0; }
+      section + section { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #2d4260; }
+      h1, h2 {
+        margin: 0 0 0.5rem;
+        font-family: 'Montserrat Variable', 'Montserrat', system-ui, sans-serif;
+        font-weight: 700;
+        line-height: 1.15;
+      }
+      h1 { font-size: clamp(1.75rem, 1.3rem + 2vw, 2.5rem); }
+      h2 { font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.625rem); }
+      p { margin: 0 0 1rem; color: #a9b6c8; }
+      a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
+        padding: 0.75rem 1.5rem;
+        border-radius: 6px;
+        background: #d7192f; /* blanco sobre escarlata: 5.16:1 */
+        color: #ffffff;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      a:hover { background: #b9192f; }
+      a:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img class="logo" src="/brand/logo/horizontal-oscuro.svg" alt="SETUN Nexus" width="200" height="83" />
+      <p class="code">ERROR 404</p>
+      <hr class="bar" />
+
+      <section>
+        <h1>No encontramos esta página</h1>
+        <p>Puede que el enlace esté mal escrito o que la página ya no exista.</p>
+        <a href="/">Volver al inicio</a>
+      </section>
+
+      <section lang="en">
+        <h2>We couldn’t find this page</h2>
+        <p>The link may be mistyped, or the page may no longer exist.</p>
+        <a href="/en">Go to the home page</a>
+      </section>
+    </main>
+  </body>
+</html>
