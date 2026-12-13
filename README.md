@@ -61,8 +61,8 @@ mediana de 3 ejecuciones por URL, con un mínimo de 90 en rendimiento, accesibil
 
 | | Archivo | Estado |
 |---|---|---|
-| Cloudflare Web Analytics | `src/app/observability/index.ts` | se activa al poner `WEB_ANALYTICS_TOKEN` en `site.config.ts` |
-| Sentry (solo errores, sin datos personales) | `src/app/observability/errorMonitoring.ts` | se activa al poner `SENTRY_DSN` en `site.config.ts` |
+| Cloudflare Web Analytics | `src/app/observability/index.ts` | activo (`WEB_ANALYTICS_TOKEN` en `site.config.ts`) |
+| Sentry (solo errores, sin datos personales, región UE) | `src/app/observability/errorMonitoring.ts` | activo (`SENTRY_DSN` en `site.config.ts`); recibe también los errores de React 19 con su pila de componentes |
 
 Ambos solo funcionan en `SITE_ORIGIN`; el CI, Lighthouse y el desarrollo local no envían datos.
 Sentry se descarga en diferido, en un chunk aparte. Qué datos recoge cada uno y qué ajustes del panel
