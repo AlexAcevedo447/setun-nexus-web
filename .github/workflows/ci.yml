@@ -1,0 +1,111 @@
+# CI y despliegue a Cloudflare Pages.
+#
+#   push a main      → verificar → desplegar a producción (solo si verificar pasó)
+#   pull request     → verificar (nunca despliega)
+#
+# El proyecto de Pages debe ser de tipo "Direct Upload" (sin integración Git de Cloudflare):
+# así el ÚNICO camino a producción es este workflow, y un CI en rojo bloquea el despliegue.
+#
+# Configuración en GitHub → Settings → Secrets and variables → Actions:
+#   secrets.CLOUDFLARE_API_TOKEN      token con permiso "Account › Cloudflare Pages › Edit"
+#   vars.CLOUDFLARE_ACCOUNT_ID        ID de la cuenta de Cloudflare
+#   vars.CLOUDFLARE_PAGES_PROJECT     nombre del proyecto de Pages
+# Mientras falte vars.CLOUDFLARE_PAGES_PROJECT, el job de despliegue se omite (no falla).
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  # En PR se cancela la ejecución anterior; en main nunca se interrumpe un despliegue.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    name: Verificar
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Tests unitarios
+        run: npm run test:unit
+
+      - name: Test de arquitectura
+        run: npm run test:arch
+
+      - name: Build
+        run: npm run build
+
+      # El despliegue publica exactamente este build: lo que se verificó es lo que sale.
+      - name: Guardar build
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    name: Desplegar a Cloudflare Pages
+    needs: verify
+    if: >-
+      github.event_name != 'pull_request' &&
+      github.ref == 'refs/heads/main' &&
+      vars.CLOUDFLARE_PAGES_PROJECT != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: production
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    steps:
+      # El checkout hace falta para wrangler y, desde el paso 3, para la carpeta functions/.
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Descargar build verificado
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+
+      - name: Desplegar
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: >-
+          npx wrangler pages deploy dist
+          --project-name="${{ vars.CLOUDFLARE_PAGES_PROJECT }}"
+          --branch=main
+          --commit-hash="${{ github.sha }}"
+          --commit-dirty=false

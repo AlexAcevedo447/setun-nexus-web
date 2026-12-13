@@ -1,0 +1,133 @@
+/*
+ * Tokens de diseño · SETUN Nexus
+ * Fuente de verdad: kit de marca (06-Guia-de-marca + LEEME.txt).
+ * La guía tiene prioridad sobre cualquier otro color o fuente.
+ *
+ * Tres niveles:
+ *   1. Primitivos (--brand-*): valores exactos del kit. No usarlos en componentes.
+ *   2. Semánticos (--color-*): rol en la interfaz. Los componentes usan SOLO estos.
+ *   3. Tipografía, espaciado, forma y logo.
+ *
+ * Regla de color 60 · 30 · 10: marino (base) · blanco (aire) · escarlata (acento).
+ * El escarlata solo va donde quieres que miren.
+ *
+ * Prohibidos (aparecen solo como ejemplos de uso incorrecto en la guía):
+ *   #2E9E5B, #F2B705, #E0434F. No introducir otros rojos, verdes ni amarillos.
+ */
+
+:root {
+  /* ── 1. Primitivos: paleta oficial ─────────────────────────────── */
+  --brand-navy: #0b1f3a;      /* Marino profundo · base 60 % */
+  --brand-white: #ffffff;     /* Blanco · aire 30 % */
+  --brand-scarlet: #d7192f;   /* Escarlata · acento 10 % */
+  --brand-graphite: #5b6573;  /* Grafito · textos secundarios */
+
+  /* Tonos auxiliares usados en las piezas del kit (no son colores nuevos) */
+  --brand-navy-raised: #132b4d; /* trazos del patrón de circuitos sobre marino */
+  --brand-mist: #a9b6c8;        /* lema y texto secundario sobre marino */
+  --brand-surface: #f5f7fa;     /* fondo de tarjetas sobre blanco */
+  --brand-line: #d5dbe3;        /* bordes decorativos */
+
+  /* ── 2. Semánticos ─────────────────────────────────────────────── */
+  /* Contrastes WCAG calculados entre pares; AA texto normal = 4.5, no texto = 3. */
+
+  /* Superficie clara (por defecto) */
+  --color-bg: var(--brand-white);
+  --color-surface: var(--brand-surface);
+  --color-text: var(--brand-navy);              /* 16.52 */
+  --color-text-muted: var(--brand-graphite);    /* 5.91 (5.51 sobre surface) */
+  --color-border: var(--brand-line);            /* 1.39: solo decorativo */
+  --color-border-strong: var(--brand-graphite); /* 5.91: bordes de controles de formulario */
+
+  /* Superficie oscura (hero, encabezados, pie) */
+  --color-bg-inverse: var(--brand-navy);
+  --color-bg-inverse-raised: var(--brand-navy-raised);
+  --color-text-inverse: var(--brand-white);     /* 16.52 */
+  --color-text-inverse-muted: var(--brand-mist);/* 8.03. El grafito NO sirve aquí (2.80) */
+  /* Divisores y bordes de tarjeta sobre marino: niebla diluida en el propio marino. Solo decorativo. */
+  --color-border-inverse: color-mix(in srgb, var(--brand-mist) 22%, var(--brand-navy));
+
+  /* Acento */
+  --color-accent: var(--brand-scarlet);          /* 5.16 sobre blanco · 3.20 sobre marino */
+  --color-accent-contrast: var(--brand-white);   /* texto sobre escarlata: 5.16 */
+  /* Hover: escarlata oscurecido con el propio marino, sin inventar un tono nuevo (contraste > 5.16). */
+  --color-accent-hover: color-mix(in srgb, var(--brand-scarlet) 85%, var(--brand-navy));
+  /* Escarlata sobre marino (3.20) solo para elementos no textuales o texto grande. */
+
+  /* Estados */
+  --color-focus-ring: var(--brand-scarlet);      /* >= 3:1 sobre blanco y marino */
+  --color-danger: var(--brand-scarlet);          /* la marca no define rojo de error aparte */
+  /* Errores: siempre ícono + texto, nunca solo color. */
+
+  /* ── 3. Tipografía ─────────────────────────────────────────────── */
+  /* Montserrat: títulos y logo · Inter: textos. Alojadas localmente (@fontsource-variable). */
+  --font-heading: 'Montserrat Variable', 'Montserrat', system-ui, sans-serif;
+  --font-body: 'Inter Variable', 'Inter', system-ui, sans-serif;
+
+  --weight-regular: 400;   /* Inter · textos */
+  --weight-medium: 500;    /* Inter · etiquetas · Montserrat · subtítulos */
+  --weight-semibold: 600;  /* Montserrat · subtítulos · "NEXUS" */
+  --weight-bold: 700;      /* Montserrat · títulos */
+
+  /* Escala fluida (móvil → escritorio) */
+  --text-xs: 0.8125rem;                              /* 13 px */
+  --text-sm: 0.875rem;                               /* 14 px */
+  --text-base: 1rem;                                 /* 16 px */
+  --text-lg: 1.125rem;                               /* 18 px */
+  --text-xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-2xl: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  --text-3xl: clamp(2rem, 1.5rem + 2vw, 3rem);
+  --text-display: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
+
+  --leading-tight: 1.15;
+  --leading-snug: 1.35;
+  --leading-normal: 1.6;
+
+  /* Espaciado amplio como "N E X U S" y "SETUN NEXUS" en los pies del kit */
+  --tracking-wide: 0.2em;
+  --tracking-wordmark: 0.4em;
+
+  /* ── Espaciado (base 4 px) ─────────────────────────────────────── */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  /* ── Forma ─────────────────────────────────────────────────────── */
+  --radius-sm: 6px;     /* controles, botones (botón "Hablemos" del hero) */
+  --radius-md: 12px;    /* tarjetas (rx 14–16 en la guía a 1600 px de ancho) */
+  --radius-full: 999px;
+  --border-width: 1px;
+  --focus-ring-width: 3px;
+  --accent-bar-width: 4rem;  /* línea escarlata corta de las plantillas */
+  --accent-bar-height: 4px;
+
+  --content-max-width: 72rem;
+  --measure: 65ch;
+
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ── Logo ──────────────────────────────────────────────────────── */
+  /* Tamaños mínimos de la guía, convertidos al lienzo de los SVG del kit:
+     horizontal: 120 px de marca visible = 136 px de SVG (viewBox 1014×420, marca visible ≈ 894)
+     símbolo: 16 px de alto visible = 20 px de SVG (viewBox 536×644, marca visible ≈ 524) */
+  --logo-horizontal-min-width: 136px;
+  --logo-symbol-min-height: 20px;
+  /* Espacio libre = diámetro de un nodo. Los SVG ya incluyen ~87 % de ese margen;
+     este factor (sobre la altura renderizada) añade el resto. */
+  --logo-clearspace-extra: 0.021;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+  }
+}

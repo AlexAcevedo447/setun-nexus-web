@@ -1,0 +1,5 @@
+/* Punto de entrada del sistema de diseño: fuentes de la marca, tokens y estilos base. */
+@import '@fontsource-variable/montserrat';
+@import '@fontsource-variable/inter';
+@import './tokens.css';
+@import './base.css';
