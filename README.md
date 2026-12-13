@@ -33,27 +33,66 @@ lo hace cumplir.
 
 ## Integración continua y despliegue
 
-`.github/workflows/ci.yml`:
+| | |
+|---|---|
+| Repositorio | [AlexAcevedo447/setun-nexus-web](https://github.com/AlexAcevedo447/setun-nexus-web) |
+| Hosting | Cloudflare Pages · proyecto `setun-nexus` (Direct Upload, sin integración Git) |
+| Producción | https://setun-nexus.pages.dev |
+| Workflow | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) |
 
 - **Pull request:** typecheck → lint → tests unitarios → test de arquitectura → build. No despliega.
-- **Push a `main`:** lo mismo y, **solo si todo pasa**, publica en Cloudflare Pages el mismo `dist/` que se verificó.
+- **Push a `main`** (es decir, al fusionar un PR): la misma verificación y, **solo si pasa**, el job
+  *Desplegar a Cloudflare Pages* publica el mismo `dist/` que se verificó.
 
-### Configuración inicial (una sola vez)
+Como el proyecto de Pages no está conectado a GitHub, este workflow es el único camino a producción.
 
-1. **Proyecto de Pages en modo Direct Upload.** No lo conectes a GitHub desde Cloudflare: si lo conectas,
-   Cloudflare compila cada push por su cuenta y se salta el CI.
-   ```sh
-   npx wrangler login
-   npx wrangler pages project create <nombre-del-proyecto> --production-branch=main
-   ```
-2. **Token de API** en Cloudflare → My Profile → API Tokens → Create Token → Custom, con el permiso
-   *Account › Cloudflare Pages › Edit*, limitado a tu cuenta.
-3. **En GitHub** → Settings → Secrets and variables → Actions:
-   - Secret `CLOUDFLARE_API_TOKEN`
-   - Variable `CLOUDFLARE_ACCOUNT_ID`
-   - Variable `CLOUDFLARE_PAGES_PROJECT`
+## Cómo trabajar ahora que `main` está protegida
 
-   Mientras falte `CLOUDFLARE_PAGES_PROJECT`, el job de despliegue se omite en vez de fallar.
-4. **Protección de `main`** → Settings → Rules → Rulesets: exigir pull request y el check **Verificar**
-   antes de fusionar.
-5. **Dominio propio** → en Cloudflare Pages → Custom domains.
+El ruleset **proteger-main** de GitHub aplica a la rama por defecto y no tiene excepciones, ni siquiera para
+el dueño del repositorio:
+
+- No se puede hacer push directo a `main`: todo cambio entra por pull request.
+- El PR solo se puede fusionar si el check **Verificar** está en verde. No exige aprobaciones.
+- Están bloqueados el force push y el borrado de `main`.
+
+Flujo habitual:
+
+```sh
+git switch main && git pull
+git switch -c feat/mi-cambio          # o fix/…, docs/…, chore/…
+# … cambios …
+npm run ci                            # la misma verificación del CI, en local
+git commit -am "Describe el cambio"
+git push -u origin feat/mi-cambio
+gh pr create --fill                   # abre el PR; el CI corre solo
+gh pr checks --watch                  # espera a "Verificar"
+gh pr merge --squash --delete-branch  # fusiona → despliegue automático a producción
+```
+
+## Configuración de Cloudflare y GitHub (ya hecha; referencia para rehacerla)
+
+En GitHub → Settings → Secrets and variables → Actions:
+
+| Nombre | Tipo | Valor |
+|---|---|---|
+| `CLOUDFLARE_API_TOKEN` | Secret | Token personalizado con el permiso *Account › Cloudflare Pages › Edit*, limitado a la cuenta |
+| `CLOUDFLARE_ACCOUNT_ID` | Variable | ID de la cuenta de Cloudflare (`npx wrangler whoami`) |
+| `CLOUDFLARE_PAGES_PROJECT` | Variable | `setun-nexus` |
+
+Si falta `CLOUDFLARE_PAGES_PROJECT`, el job de despliegue se omite en vez de fallar.
+
+Para recrear el proyecto de Pages:
+
+```sh
+npx wrangler pages project create setun-nexus --production-branch=main --force
+```
+
+La opción `--force` es necesaria con wrangler 4.17x o posterior. Sin ella, wrangler crea un **Worker** en vez de un
+proyecto de Pages.
+
+Si el token expira o se revoca, el job de despliegue falla con un error de autenticación. Crea uno nuevo con
+el mismo permiso y reemplázalo con `gh secret set CLOUDFLARE_API_TOKEN`, que pide el valor sin mostrarlo.
+
+---
+
+© 2026 Jhon Alexis Acevedo. Todos los derechos reservados.
