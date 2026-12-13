@@ -13,6 +13,10 @@
  *
  * Prohibidos (aparecen solo como ejemplos de uso incorrecto en la guía):
  *   #2E9E5B, #F2B705, #E0434F. No introducir otros rojos, verdes ni amarillos.
+ *   #E0434F es solo el FONDO del ejemplo "fondos sin contraste" de la guía, no un color de marca.
+ *
+ * Excepción aprobada (dic. 2026): los tokens de gráficos (--color-chart-*), derivados de la paleta
+ * oficial, solo para gráficos sobre superficies oscuras. Ver la sección "Gráficos" más abajo.
  */
 
 :root {
@@ -53,6 +57,19 @@
   /* Hover: escarlata oscurecido con el propio marino, sin inventar un tono nuevo (contraste > 5.16). */
   --color-accent-hover: color-mix(in srgb, var(--brand-scarlet) 85%, var(--brand-navy));
   /* Escarlata sobre marino (3.20) solo para elementos no textuales o texto grande. */
+
+  /* ── Gráficos ──────────────────────────────────────────────────────
+     Token derivado, aprobado (dic. 2026) SOLO para gráficos sobre superficies oscuras:
+     series, líneas de umbral y marcadores de alerta. Nunca para texto, botones, fondos ni
+     el logo; fuera de los gráficos el acento sigue siendo --color-accent.
+
+     Por qué: el escarlata puro queda en 2.75:1 sobre marino elevado, por debajo del 3:1 que
+     WCAG 1.4.11 exige a los elementos gráficos. Se aclara con el blanco de la paleta:
+       85 % escarlata + 15 % blanco = #dd3c4e
+       → 3.26:1 sobre marino elevado (#132b4d) · 3.80:1 sobre marino (#0b1f3a)
+     No es #E0434F: ese valor solo aparece en la guía como fondo del ejemplo "fondos sin
+     contraste". Además del color, las alertas se distinguen por forma (rombos). */
+  --color-chart-accent-on-dark: color-mix(in srgb, var(--brand-scarlet) 85%, var(--brand-white)); /* #dd3c4e */
 
   /* Estados */
   --color-focus-ring: var(--brand-scarlet);      /* >= 3:1 sobre blanco y marino */

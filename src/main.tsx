@@ -2,6 +2,7 @@ import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
 import { App } from '@/app/App'
 import { createContainer, readConfig, withPreloadedContent } from '@/app/container'
+import { startObservability } from '@/app/observability'
 import { localeFromPath } from '@/shared/presentation/i18n/locale'
 import '@/shared/ui/index.css'
 
@@ -23,3 +24,5 @@ const app = (
 // En desarrollo #root llega vacío: se renderiza desde cero.
 if (rootElement.firstElementChild) hydrateRoot(rootElement, app)
 else createRoot(rootElement).render(app)
+
+startObservability()

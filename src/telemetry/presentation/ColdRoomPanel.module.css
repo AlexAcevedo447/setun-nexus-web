@@ -62,9 +62,13 @@
   border: var(--border-width) solid var(--color-text-inverse-muted);
 }
 
+/* Aviso en las filas (puerta abierta, lecturas fuera de límite): rombo, la misma forma que los
+   marcadores de alerta de la gráfica. Siempre acompaña a un texto que dice lo mismo. */
 .warnDot {
   margin-right: var(--space-2);
-  background: var(--color-accent);
+  border-radius: 1px;
+  background: var(--color-chart-accent-on-dark);
+  transform: rotate(45deg) scale(0.85);
 }
 
 .reading {
@@ -112,17 +116,17 @@
 
 .series {
   fill: none;
-  stroke: var(--color-accent);
+  stroke: var(--color-chart-accent-on-dark); /* 3.26 sobre marino elevado */
   stroke-width: 2;
   stroke-linejoin: round;
   stroke-linecap: round;
 }
 
+/* Límite: punteado (la serie es continua) y sin opacidad, para no bajar de 3:1. */
 .limitLine {
-  stroke: var(--color-accent);
-  stroke-width: 1;
-  stroke-dasharray: 3 3;
-  opacity: 0.7;
+  stroke: var(--color-chart-accent-on-dark);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
 }
 
 .alertDot,
@@ -135,10 +139,15 @@
   pointer-events: none;
 }
 
-/* Anillo del color de la superficie para separar el marcador de la línea. */
+/* Lecturas fuera de límite: ROMBO (no círculo), así se distinguen por forma y no solo por color.
+   Anillo del color de la superficie para separar el marcador de la línea. */
 .alertDot {
-  background: var(--color-accent);
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 1px;
+  background: var(--color-chart-accent-on-dark);
   box-shadow: 0 0 0 2px var(--color-bg-inverse-raised);
+  transform: translate(-50%, -50%) rotate(45deg);
 }
 
 .hoverDot {
