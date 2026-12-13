@@ -6,7 +6,13 @@ export type SiteCopy = {
   nav: { label: string; links: Record<SectionKey, string> }
   hero: { eyebrow: string; title: string; body: string; primary: string; secondary: string }
   stack: { label: string; items: readonly string[] }
-  about: { label: string; title: string; paragraphs: readonly string[]; facts: readonly string[] }
+  about: {
+    label: string
+    title: string
+    paragraphs: readonly string[]
+    facts: readonly string[]
+    linkedin: string
+  }
   footer: { tagline: string; focus: string; linksLabel: string; emailLabel: string }
 }
 
@@ -36,6 +42,7 @@ export const siteCopy: Translations<SiteCopy> = {
         'Trabajo con TypeScript de punta a punta y disfruto especialmente los proyectos de ERP e IoT, donde el software toca el mundo físico.',
       ],
       facts: ['Software a la medida', '3 años en logística', 'Colombia · remoto', 'ES / EN'],
+      linkedin: 'Ver mi trayectoria en LinkedIn',
     },
     footer: {
       tagline: 'Más allá del binario',
@@ -66,6 +73,7 @@ export const siteCopy: Translations<SiteCopy> = {
         'I work with TypeScript end to end, and I especially enjoy ERP and IoT projects, where software meets the physical world.',
       ],
       facts: ['Custom software', '3 years in logistics', 'Colombia · remote', 'ES / EN'],
+      linkedin: 'See my background on LinkedIn',
     },
     footer: {
       tagline: 'Beyond binary',

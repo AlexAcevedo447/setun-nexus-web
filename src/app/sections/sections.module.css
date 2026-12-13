@@ -147,3 +147,20 @@
   font-weight: var(--weight-medium);
   color: var(--color-text-inverse);
 }
+
+/* Enlace a LinkedIn: blanco sobre marino (16.52), subrayado para leerse como enlace. */
+.aboutLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem; /* 44 px: objetivo táctil */
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-inverse);
+  text-underline-offset: 0.25em;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 2px;
+}
+
+.aboutLink:hover {
+  text-decoration-color: currentColor;
+}

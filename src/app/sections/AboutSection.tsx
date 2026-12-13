@@ -1,3 +1,4 @@
+import { SOCIAL_LINKS } from '@/app/site.config'
 import { siteCopy } from '@/app/site.i18n'
 import { useTranslations } from '@/shared/presentation/i18n/locale'
 import { SECTION_IDS } from '@/shared/presentation/navigation/sections'
@@ -20,6 +21,13 @@ export function AboutSection() {
               <li key={fact}>{fact}</li>
             ))}
           </ul>
+          {SOCIAL_LINKS.linkedin && (
+            <p>
+              <a className={styles.aboutLink} href={SOCIAL_LINKS.linkedin} rel="me noopener">
+                {t.linkedin}
+              </a>
+            </p>
+          )}
         </div>
       </div>
     </section>
