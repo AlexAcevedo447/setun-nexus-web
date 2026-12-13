@@ -32,7 +32,7 @@ export const PROFESSIONAL_NAME = 'Alex Acevedo'
 /** null = el enlace no se muestra (todavía no hay URL). */
 export const SOCIAL_LINKS: { readonly github: string | null; readonly linkedin: string | null } = {
   github: 'https://github.com/AlexAcevedo447',
-  linkedin: 'https://www.linkedin.com/in/jhonalexispaniaguaacevedo/',
+  linkedin: 'https://www.linkedin.com/in/alex-acevedo-dev/',
 }
 
 /*

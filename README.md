@@ -139,4 +139,4 @@ el mismo permiso y reemplázalo con `gh secret set CLOUDFLARE_API_TOKEN`, que pi
 
 ---
 
-© 2026 Jhon Alexis Acevedo. Todos los derechos reservados.
+© 2026 Jhon Alexis Paniagua Acevedo (Alex Acevedo). Todos los derechos reservados.
