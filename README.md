@@ -21,6 +21,7 @@ npm run ci         # lo mismo que verifica GitHub Actions: typecheck, lint, test
 | `npm run test:arch` | test de arquitectura: regla de dependencias entre capas y módulos |
 | `npm test` | todos los tests |
 | `npm run build` | build de producción en `dist/`, prerenderizado (ver abajo) |
+| `npm run lighthouse:mobile` / `lighthouse:desktop` | Lighthouse CI sobre `dist/` servido por el emulador de Pages; exige ≥ 90 en las 4 categorías |
 
 Los scripts `test*` lanzan vitest a través de `scripts/vitest.ts`. En Windows, ese lanzador corrige la letra de unidad
 en minúscula (`c:\…`), que hace fallar a vitest con *Cannot read properties of undefined (reading 'config')*.
@@ -48,6 +49,24 @@ ven el contenido y los metadatos de cada idioma. El build falla si falta el `<h1
 - **Imágenes Open Graph** (`public/og/`): se generan con `node scripts/og-images.ts`, que usa Chrome sin interfaz.
   Hay que volver a ejecutarlo si cambian los textos.
 - **Cabeceras de Cloudflare Pages**: `public/_headers` (caché de un año para `/assets/*`).
+
+## Calidad: Lighthouse CI
+
+Tras **Verificar**, el workflow corre Lighthouse en **móvil** y en **escritorio** sobre `/` y `/en`:
+mediana de 3 ejecuciones por URL, con un mínimo de 90 en rendimiento, accesibilidad, buenas prácticas y SEO
+(ver `lighthouserc.json`). El despliegue exige que pasen los dos. Los informes quedan como artefactos
+`lighthouse-mobile` y `lighthouse-desktop` del run.
+
+## Analítica y errores
+
+| | Archivo | Estado |
+|---|---|---|
+| Cloudflare Web Analytics | `src/app/observability/index.ts` | se activa al poner `WEB_ANALYTICS_TOKEN` en `site.config.ts` |
+| Sentry (solo errores, sin datos personales) | `src/app/observability/errorMonitoring.ts` | se activa al poner `SENTRY_DSN` en `site.config.ts` |
+
+Ambos solo funcionan en `SITE_ORIGIN`; el CI, Lighthouse y el desarrollo local no envían datos.
+Sentry se descarga en diferido, en un chunk aparte. Qué datos recoge cada uno y qué ajustes del panel
+hacen falta: [`docs/datos-recogidos.md`](docs/datos-recogidos.md).
 
 ## Arquitectura
 
