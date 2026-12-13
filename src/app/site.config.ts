@@ -18,5 +18,5 @@ export const CONTACT_EMAIL = 'contacto@setunnexus.com'
 /** null = el enlace no se muestra (todavía no hay URL). */
 export const SOCIAL_LINKS: { readonly github: string | null; readonly linkedin: string | null } = {
   github: 'https://github.com/AlexAcevedo447',
-  linkedin: null,
+  linkedin: 'https://www.linkedin.com/in/jhonalexispaniaguaacevedo/',
 }
