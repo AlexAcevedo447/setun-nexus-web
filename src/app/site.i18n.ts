@@ -1,5 +1,6 @@
 import type { SectionKey } from '@/shared/presentation/navigation/sections'
 import type { Translations } from '@/shared/presentation/i18n/locale'
+import { PROFESSIONAL_NAME } from '@/app/site.config'
 
 /** Textos propios del sitio (secciones sin módulo): navegación, hero, stack, sobre mí y pie. */
 export type SiteCopy = {
@@ -37,7 +38,7 @@ export const siteCopy: Translations<SiteCopy> = {
       label: 'Sobre mí',
       title: 'Software a la medida, con oficio de operación',
       paragraphs: [
-        'Diseño y construyo cada sistema a partir de cómo opera la empresa: sus procesos, su gente y los datos que ya tiene.',
+        `Soy ${PROFESSIONAL_NAME}. Diseño y construyo cada sistema a partir de cómo opera la empresa: sus procesos, su gente y los datos que ya tiene.`,
         'Mi especialidad es la logística. Llevo tres años construyendo software dentro de una empresa del sector (producto terminado, materia prima, congelados y logística financiera), y ahí aprendí que el mejor sistema es el que la gente de bodega realmente usa.',
         'Trabajo con TypeScript de punta a punta y disfruto especialmente los proyectos de ERP e IoT, donde el software toca el mundo físico.',
       ],
@@ -68,7 +69,7 @@ export const siteCopy: Translations<SiteCopy> = {
       label: 'About',
       title: 'Custom software, built with an operator’s know-how',
       paragraphs: [
-        'I design and build each system around how the business actually runs: its processes, its people and the data it already has.',
+        `I’m ${PROFESSIONAL_NAME}. I design and build each system around how the business actually runs: its processes, its people and the data it already has.`,
         'Logistics is my specialty. For three years I’ve built software inside a logistics company (finished goods, raw materials, frozen products and financial logistics), and that’s where I learned the best system is the one warehouse staff actually use.',
         'I work with TypeScript end to end, and I especially enjoy ERP and IoT projects, where software meets the physical world.',
       ],

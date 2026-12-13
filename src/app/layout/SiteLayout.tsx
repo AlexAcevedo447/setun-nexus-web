@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Link, Outlet } from 'react-router'
 import { absoluteUrl, PAGE_META } from '@/app/seo'
-import { CONTACT_EMAIL, SOCIAL_LINKS } from '@/app/site.config'
+import { CONTACT_EMAIL, PROFESSIONAL_NAME, SOCIAL_LINKS } from '@/app/site.config'
 import { siteCopy } from '@/app/site.i18n'
 import type { Locale } from '@/shared/domain/locale'
 import { LanguageSwitch } from '@/shared/presentation/i18n/LanguageSwitch'
@@ -67,7 +67,7 @@ export function SiteLayout() {
         <div className={styles.footerInner}>
           {/* El HTML se genera en el build: si el año cambió desde entonces, manda el del visitante. */}
           <p className={styles.wordmark} suppressHydrationWarning>
-            © {YEAR} SETUN NEXUS
+            © {YEAR} SETUN NEXUS · {PROFESSIONAL_NAME}
           </p>
           <p>{t.footer.tagline}</p>
           <p>{t.footer.focus}</p>

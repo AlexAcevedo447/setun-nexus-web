@@ -1,4 +1,4 @@
-import { SITE_ORIGIN } from '@/app/site.config'
+import { PROFESSIONAL_NAME, SITE_ORIGIN } from '@/app/site.config'
 import { DEFAULT_LOCALE, LOCALES, type Locale } from '@/shared/domain/locale'
 
 /*
@@ -66,6 +66,7 @@ export function renderHeadTags(locale: Locale): string {
   return [
     `<title>${escapeHtml(page.title)}</title>`,
     meta('name', 'description', page.description),
+    meta('name', 'author', PROFESSIONAL_NAME),
     `<link rel="canonical" href="${absoluteUrl(page.path)}" />`,
     ...LOCALES.map(
       (l) => `<link rel="alternate" hreflang="${l}" href="${absoluteUrl(PAGE_META[l].path)}" />`,
