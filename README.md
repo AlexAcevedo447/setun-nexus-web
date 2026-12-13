@@ -22,6 +22,9 @@ npm run ci         # lo mismo que verifica GitHub Actions: typecheck, lint, test
 | `npm test` | todos los tests |
 | `npm run build` | build de producción en `dist/`, prerenderizado (ver abajo) |
 
+Los scripts `test*` lanzan vitest a través de `scripts/vitest.ts`. En Windows, ese lanzador corrige la letra de unidad
+en minúscula (`c:\…`), que hace fallar a vitest con *Cannot read properties of undefined (reading 'config')*.
+
 Variables de entorno: copia `.env.example` como `.env.local`.
 
 ## Build, prerender y SEO
@@ -41,6 +44,7 @@ ven el contenido y los metadatos de cada idioma. El build falla si falta el `<h1
 - **Metadatos** (título, descripción, canonical, hreflang y Open Graph): `src/app/seo.ts`.
 - **Origen del sitio, correo y redes**: `src/app/site.config.ts`. Al conectar el dominio `setunnexus.com`,
   cambia solo `SITE_ORIGIN`; canonical, hreflang, Open Graph, sitemap y robots se actualizan en el siguiente build.
+  El correo del pie está oculto (`CONTACT_EMAIL = null`) hasta que el dominio tenga buzón.
 - **Imágenes Open Graph** (`public/og/`): se generan con `node scripts/og-images.ts`, que usa Chrome sin interfaz.
   Hay que volver a ejecutarlo si cambian los textos.
 - **Cabeceras de Cloudflare Pages**: `public/_headers` (caché de un año para `/assets/*`).

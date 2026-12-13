@@ -13,7 +13,14 @@
  */
 export const SITE_ORIGIN = 'https://setun-nexus.pages.dev'
 
-export const CONTACT_EMAIL = 'contacto@setunnexus.com'
+/**
+ * Correo público del pie. null = no se muestra en ninguna parte del sitio.
+ *
+ * Oculto hasta que setunnexus.com esté comprado y tenga buzón (registros MX): hoy un correo a
+ * esa dirección rebotaría. Para reactivarlo, cambia esta línea a:
+ *   export const CONTACT_EMAIL: string | null = 'contacto@setunnexus.com'
+ */
+export const CONTACT_EMAIL: string | null = null
 
 /** null = el enlace no se muestra (todavía no hay URL). */
 export const SOCIAL_LINKS: { readonly github: string | null; readonly linkedin: string | null } = {

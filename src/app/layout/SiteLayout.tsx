@@ -73,12 +73,14 @@ export function SiteLayout() {
           <p>{t.footer.focus}</p>
           <nav aria-label={t.footer.linksLabel}>
             <ul className={styles.footerLinks}>
-              <li>
-                <a className={styles.footerLink} href={`mailto:${CONTACT_EMAIL}`}>
-                  <span className="visually-hidden">{t.footer.emailLabel}: </span>
-                  {CONTACT_EMAIL}
-                </a>
-              </li>
+              {CONTACT_EMAIL && (
+                <li>
+                  <a className={styles.footerLink} href={`mailto:${CONTACT_EMAIL}`}>
+                    <span className="visually-hidden">{t.footer.emailLabel}: </span>
+                    {CONTACT_EMAIL}
+                  </a>
+                </li>
+              )}
               {SOCIAL_LINKS.linkedin && (
                 <li>
                   <a className={styles.footerLink} href={SOCIAL_LINKS.linkedin} rel="me noopener">

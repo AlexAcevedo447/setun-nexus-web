@@ -27,8 +27,8 @@ export const siteCopy: Translations<SiteCopy> = {
     },
     hero: {
       eyebrow: 'Más allá del binario',
-      title: 'Software que mantiene tu operación logística bajo control.',
-      body: 'Software a la medida para empresas que necesitan más que una solución genérica. Especialista en ERP, IoT y logística.',
+      title: 'Software a la medida que se adapta a tu negocio, no al revés.',
+      body: 'Aplicaciones web, móviles y backend para empresas que necesitan más que una solución genérica. Especialista en ERP, IoT y logística.',
       primary: 'Hablemos de tu operación',
       secondary: 'Ver proyectos',
     },
@@ -37,7 +37,7 @@ export const siteCopy: Translations<SiteCopy> = {
       label: 'Sobre mí',
       title: 'Software a la medida, con oficio de operación',
       paragraphs: [
-        'Diseño y construyo software a la medida: aplicaciones web, móviles y backend pensadas para la forma en que trabaja cada empresa, y no al revés.',
+        'Diseño y construyo cada sistema a partir de cómo opera la empresa: sus procesos, su gente y los datos que ya tiene.',
         'Mi especialidad es la logística. Llevo tres años construyendo software dentro de una empresa del sector (producto terminado, materia prima, congelados y logística financiera), y ahí aprendí que el mejor sistema es el que la gente de bodega realmente usa.',
         'Trabajo con TypeScript de punta a punta y disfruto especialmente los proyectos de ERP e IoT, donde el software toca el mundo físico.',
       ],
@@ -58,8 +58,8 @@ export const siteCopy: Translations<SiteCopy> = {
     },
     hero: {
       eyebrow: 'Beyond binary',
-      title: 'Software that keeps your logistics operation under control.',
-      body: 'Custom software for businesses that need more than an off-the-shelf solution. Specialized in ERP, IoT and logistics.',
+      title: 'Custom software that fits your business, not the other way around.',
+      body: 'Web, mobile and backend applications for businesses that need more than an off-the-shelf solution. Specialized in ERP, IoT and logistics.',
       primary: 'Let’s talk about your operation',
       secondary: 'See projects',
     },
@@ -68,7 +68,7 @@ export const siteCopy: Translations<SiteCopy> = {
       label: 'About',
       title: 'Custom software, built with an operator’s know-how',
       paragraphs: [
-        'I design and build custom software: web, mobile and backend applications shaped around the way each business works, not the other way around.',
+        'I design and build each system around how the business actually runs: its processes, its people and the data it already has.',
         'Logistics is my specialty. For three years I’ve built software inside a logistics company (finished goods, raw materials, frozen products and financial logistics), and that’s where I learned the best system is the one warehouse staff actually use.',
         'I work with TypeScript end to end, and I especially enjoy ERP and IoT projects, where software meets the physical world.',
       ],
